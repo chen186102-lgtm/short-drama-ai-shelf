@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>短剧 AI 货架 · 只放实测过的工具与 SOP</title>
+<meta name="description" content="面向短剧与影视中小团队的 AI 制作工具实测货架：剧本、定妆、视频、配音字幕、剪辑交付与合规避坑，附可下载 SOP 资料包。">
+<style>
+  :root{
+    --bg:#f7f5f0; --surface:#fffdf9; --ink:#12243b; --muted:#65707c;
+    --gold:#b08d57; --line:#e6e0d5; --soft:#f0ece3; --shadow:0 8px 30px rgba(18,36,59,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 48px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;margin-bottom:18px}
+  h1{font-size:clamp(32px,5vw,52px);line-height:1.22;margin:0 0 18px;font-weight:600;letter-spacing:-.02em}
+  .lead{font-size:17px;color:var(--muted);max-width:640px;margin:0}
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+  .pill{font-size:12px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--muted)}
+  section{padding:56px 0}
+  .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+  h2{font-size:24px;font-weight:600;margin:0;letter-spacing:-.01em}
+  .sec-note{font-size:13px;color:var(--muted)}
+  .controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:28px}
+  .search{flex:1;min-width:220px;padding:11px 15px;border:1px solid var(--line);border-radius:8px;
+    background:var(--surface);font-size:14px;color:var(--ink);outline:none}
+  .search:focus{border-color:var(--gold)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap}
+  .tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:99px;
+    padding:7px 14px;font-size:13px;cursor:pointer;transition:.15s}
+  .tab:hover{border-color:var(--gold)}
+  .tab.active{background:var(--ink);border-color:var(--ink);color:#fff}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;
+    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px;transition:.18s}
+  .card:hover{transform:translateY(-2px);border-color:#d4c6ad}
+  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .cat{font-size:11px;letter-spacing:.12em;color:var(--gold);text-transform:uppercase}
+  .badge{font-size:11px;color:var(--muted);background:var(--soft);padding:3px 9px;border-radius:99px;white-space:nowrap}
+  .card h3{font-size:18px;margin:0;font-weight:600}
+  .desc{font-size:14px;color:var(--muted);margin:0}
+  .tip{font-size:13px;background:var(--soft);border-left:2px solid var(--gold);padding:10px 12px;border-radius:0 6px 6px 0;margin:0}
+  .tip b{color:var(--ink);font-weight:600}
+  .card-foot{margin-top:auto;display:flex;gap:14px;align-items:center;padding-top:6px;font-size:13px}
+  .card-foot a{text-decoration:none;color:var(--ink);border-bottom:1px solid var(--gold);padding-bottom:1px}
+  .card-foot a:hover{color:var(--gold)}
+  .card-foot .aff{color:var(--muted);font-size:12px}
+  .kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .kit-item{display:flex;flex-direction:column;gap:6px;padding:18px 20px;background:var(--surface);
+    border:1px solid var(--line);border-radius:10px;text-decoration:none;transition:.15s}
+  .kit-item:hover{border-color:var(--gold);transform:translateY(-1px)}
+  .kit-item .num{font-size:11px;letter-spacing:.16em;color:var(--gold)}
+  .kit-item strong{font-size:15px;font-weight:600}
+  .kit-item span{font-size:13px;color:var(--muted)}
+  .kit-item .dl{margin-top:6px;font-size:12px;color:var(--ink);border-bottom:1px solid var(--gold);align-self:flex-start}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .rule{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px}
+  .rule .n{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+  .rule h4{margin:8px 0 6px;font-size:15px;font-weight:600}
+  .rule p{margin:0;font-size:13px;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:36px 0 56px;font-size:12px;color:var(--muted)}
+  footer p{margin:6px 0}
+  .empty{padding:40px;text-align:center;color:var(--muted);font-size:14px}
+  @media(max-width:600px){header{padding:48px 0 36px}section{padding:40px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Short-Drama AI Toolbox · 实测货架</div>
+    <h1>短剧 AI 货架</h1>
+    <p class="lead">只收真正跑过一遍的工具与流程。按镜头场景挑，不按名气挑；参数、命令、坑点直接抄走。</p>
+    <div class="pill-row">
+      <span class="pill">只放实测过的</span>
+      <span class="pill">按场景选型</span>
+      <span class="pill">SOP 可直接下载</span>
+      <span class="pill">额度消耗前先预估</span>
+    </div>
+  </header>
+
+  <section id="shelf">
+    <div class="sec-head">
+      <h2>工具货架</h2>
+      <span class="sec-note" id="count"></span>
+    </div>
+    <div class="controls">
+      <input class="search" id="q" type="search" placeholder="搜工具名、场景或关键词，例如：定妆 / 字幕 / 换脸">
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div class="grid" id="cards"></div>
+  </section>
+
+  <section id="kit">
+    <div class="sec-head">
+      <h2>资料包 · 免费下载</h2>
+      <span class="sec-note">纯文本 Markdown，离线可看，欢迎改造成你自己的团队规范</span>
+    </div>
+    <div class="kit" id="kit-list"></div>
+  </section>
+
+  <section id="rules">
+    <div class="sec-head"><h2>四条使用原则</h2></div>
+    <div class="rules">
+      <div class="rule"><div class="n">01</div><h4>先算额度，再点生成</h4><p>任何消耗第三方积分、灵感值、API 额度的操作，先估消耗与余额，确认后再跑；批量任务必带确认开关。</p></div>
+      <div class="rule"><div class="n">02</div><h4>一致性靠流程，不靠玄学</h4><p>定妆照、角色设定、服装描述、镜头表固定成模板，再进视频生成；每次只改一个变量，方便回退。</p></div>
+      <div class="rule"><div class="n">03</div><h4>本地交付用ffmpeg</h4><p>剪辑软件适合粗剪与手调；批量烧字幕、统一响度、转码交付走本地 ffmpeg，稳定且可复现。</p></div>
+      <div class="rule"><div class="n">04</div><h4>合规先于发布</h4><p>AI 生成内容与数字人须依规标识；素材授权、音乐版权、平台规则变动要留记录，别踩红线。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>短剧 AI 货架 · 持续更新中，内容以实测为准，不承诺任何收益。</p>
+    <p>部分外部链接可能含推广标识（可在 <code>tools.js</code> 的 AFFILIATE_MAP 中替换为你自己的联盟链接），通过推广链接购买不影响你的价格。</p>
+    <p>AI 生成内容请依规标识；请勿上传未获授权的他人素材或项目机密。</p>
+  </footer>
+</div>
+<script src="tools.js"></script>
+<script>
+(function(){
+  var AFF = window.AFFILIATE_MAP || {};
+  var tools = window.TOOLS || [];
+  var kits = window.KITS || [];
+  var cats = ['全部'];
+  tools.forEach(function(t){ if(cats.indexOf(t.cat) < 0) cats.push(t.cat); });
+  var active = '全部';
+  var q = document.getElementById('q');
+  var tabs = document.getElementById('tabs');
+  var cards = document.getElementById('cards');
+  var count = document.getElementById('count');
+
+  function link(url, key){
+    return (AFF[key] && typeof AFF[key] === 'string' && AFF[key].trim()) ? AFF[key].trim() : url;
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function render(){
+    var kw = q.value.trim().toLowerCase();
+    var list = tools.filter(function(t){
+      if(active !== '全部' && t.cat !== active) return false;
+      if(!kw) return true;
+      return (t.name+' '+t.cat+' '+t.desc+' '+t.tip+' '+t.tags.join(' ')).toLowerCase().indexOf(kw) >= 0;
+    });
+    count.textContent = '共 ' + list.length + ' 件工具';
+    if(!list.length){ cards.innerHTML = '<div class="empty">没有匹配的工具，换个关键词试试。</div>'; return; }
+    cards.innerHTML = list.map(function(t){
+      var aff = AFF[t.affKey] ? '<span class="aff">含推广位</span>' : '';
+      return '<article class="card">'+
+        '<div class="card-top"><span class="cat">'+esc(t.cat)+'</span><span class="badge">'+esc(t.badge)+'</span></div>'+
+        '<h3>'+esc(t.name)+'</h3>'+
+        '<p class="desc">'+esc(t.desc)+'</p>'+
+        '<p class="tip"><b>实测提示：</b>'+esc(t.tip)+'</p>'+
+        '<div class="card-foot"><a href="'+esc(link(t.url,t.affKey))+'" target="_blank" rel="noopener noreferrer">访问官网 →</a>'+aff+'</div>'+
+      '</article>';
+    }).join('');
+  }
+  tabs.innerHTML = cats.map(function(c){
+    return '<button class="tab'+(c===active?' active':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
+  }).join('');
+  tabs.addEventListener('click',function(e){
+    var b = e.target.closest('.tab'); if(!b) return;
+    active = b.getAttribute('data-cat');
+    Array.prototype.forEach.call(tabs.children,function(x){ x.classList.toggle('active', x===b); });
+    render();
+  });
+  q.addEventListener('input',render);
+  document.getElementById('kit-list').innerHTML = kits.map(function(k){
+    return '<a class="kit-item" href="'+esc(k.file)+'" download>'+
+      '<span class="num">'+esc(k.num)+'</span><strong>'+esc(k.title)+'</strong>'+
+      '<span>'+esc(k.desc)+'</span><span class="dl">下载 .md ↓</span></a>';
+  }).join('');
+  render();
+})();
+</script>
+</body>
+</html>
